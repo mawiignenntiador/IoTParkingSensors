@@ -1,0 +1,84 @@
+body {
+  font-family: "Times New Roman", serif;
+  text-align: center;
+  background: #030303; /* grass */
+}
+
+/* 3D perspective */
+.container {
+  perspective: 1200px;
+  perspective-origin: 50% 20%;
+  margin-top: 5px;
+}
+
+/* Grid layout */
+.parking-lot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 70%;
+  margin: auto;
+
+  transform: rotateX(55deg);
+}
+
+/* Lot containers */
+.lot {
+  background: #2f2f2f;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* Lot 3 full width */
+.lot3 {
+  grid-column: span 2;
+}
+
+/* Spots grid */
+.spots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Individual spot */
+.spot {
+  position: relative;
+  height: 60px; /* controls length */
+  width: 100%;
+  background: #444;
+  border: 2px solid white;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+/* Available */
+.spot.empty {
+  background: #2ecc71;
+}
+
+/* Occupied */
+.spot.occupied {
+  background: #e74c3c;
+}
+
+/* Car icon */
+.car {
+  position: absolute;
+  font-size: 20px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Labels */
+h2 {
+  color: white;
+  margin: 5px;
+}
+
+h3 {
+  color: white;
+  margin: 5px 0;
+}

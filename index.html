@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Parking Lot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<h2>Test Parking Lot</h2>
+
+<div class="container">
+  <div class="parking-lot">
+
+    <!-- Lot 1 -->
+    <div class="lot">
+      <h3>Lot 1</h3>
+      <div class="spots">
+        <div class="spot" data-id="1"></div>
+        <div class="spot" data-id="2"></div>
+        <div class="spot" data-id="3"></div>
+        <div class="spot" data-id="4"></div>
+        <div class="spot" data-id="5"></div>
+        <div class="spot" data-id="6"></div>
+      </div>
+    </div>
+
+    <!-- Lot 2 -->
+    <div class="lot">
+      <h3>Lot 2</h3>
+      <div class="spots">
+        <div class="spot" data-id="7"></div>
+        <div class="spot" data-id="8"></div>
+        <div class="spot" data-id="9"></div>
+        <div class="spot" data-id="10"></div>
+        <div class="spot" data-id="11"></div>
+        <div class="spot" data-id="12"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Supabase v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseUrl = "https://aclbqwlunqzbdbabuhsu.supabase.co";
+const supabaseKey = "sb_publishable_2dEIKzfap3W5UeG8lJShMQ_hmuvpxA1";
+
+const client = supabase.createClient(supabaseUrl, supabaseKey);
+
+// Load data
+async function loadSpots() {
+  const { data, error } = await client.from("parking_spots").select("*");
+
+  if (error) {
+    console.error("Error loading spots:", error);
+    return;
+  }
+
+  console.log("DATA FROM DB:", data);
+
+  updateUI(data);
+}
+
+// Update UI
+function updateUI(spots) {
+  spots.forEach(spot => {
+    const el = document.querySelector(`[data-id="${spot.id}"]`);
+    if (!el) return;
+
+    el.classList.remove("empty", "occupied");
+
+    if (spot.status === "occupied") {
+      el.classList.add("occupied");
+      el.innerHTML = '<div class="car">🚗</div>';
+    } else {
+      el.classList.add("empty");
+      el.innerHTML = '';
+    }
+  });
+}
+
+// Realtime updates
+client
+  .channel('spots-channel')
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'parking_spots'
+    },
+    () => {
+      loadSpots();
+    }
+  )
+  .subscribe();
+
+// Initial load
+loadSpots();
+</script>
+
+</body>
+</html>
