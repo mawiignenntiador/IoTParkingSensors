@@ -64,6 +64,8 @@ When a vehicle is detected, the Raspberry Pi Pico transmits its parking status t
 
 The visualization updates automatically without requiring a manual page refresh. The frontend also checks the database every 15 seconds as a fallback.
 
+![Lot Testing](testtinglot.jpeg)
+
 ## Frontend File Structure
 
 ```text
