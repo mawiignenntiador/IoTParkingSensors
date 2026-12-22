@@ -14,11 +14,16 @@ The system detects whether a parking space is occupied or empty using ultrasonic
 - Wireless communication between Pico and Raspberry Pi 3
 - Database integration using Supabase
 - Live parking status updates on a web dashboard
-- Visual parking lot simulation using CSS perspective effects
-- Color-coded parking spots:
-  - 🟢 Green = Available
-  - 🔴 Red = Occupied
-- Dynamic updates triggered by sensor activity
+- Interactive 3D map with 12 spaces, a top-down view and a list
+- Available spaces appear in green. Cars mark occupied spaces. Missing readings appear as unknown.
+
+## Frontend
+
+Open `index.html` in a WebGL 2 browser. The file includes all frontend dependencies. For static hosting, publish this file at the site root. Flask handles sensor updates separately.
+
+Edit `src/main.js` for map behavior, `src/template.html` for layout and styles, and `src/config.js` for the Supabase URL and public publishable key. Never use a service role key in the frontend. With Node 22 or newer, run `npm ci` once and `npm run build` after edits. Commit the rebuilt `index.html` alongside source changes.
+
+The map reads `parking_spots` IDs 1–12 with status `empty` or `occupied`. Enable public read access to the intended data and Realtime changes on the table. The page also checks every 15 seconds. An initial read failure shows labeled demo data. After a successful read, connection failures show unknown spaces. Live means the database responded and does not guarantee recent sensor activity.
 
 ---
 
