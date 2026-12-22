@@ -4,7 +4,7 @@ Parkview is an interactive 3D parking visualization dashboard designed to help s
 
 Inspired by the navigation interfaces of Google Maps and Apple CarPlay, the frontend transforms raw IoT sensor data into an interactive, spatial representation of a parking lot.
 
-![FrontEndDisplay](IoTParkingLot.png)
+![Front_End_Display](IoTParkingLot.png)
 
 ## Features
 
@@ -64,7 +64,7 @@ When a vehicle is detected, the Raspberry Pi Pico transmits its parking status t
 
 The visualization updates automatically without requiring a manual page refresh. The frontend also checks the database every 15 seconds as a fallback.
 
-![Lot Testing](testtinglot.jpeg)
+![Lot_Testing](testinglot.jpeg)
 
 ## Frontend File Structure
 
